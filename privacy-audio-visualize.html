@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy — Audio Visualize (音之画)</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #ffffff;
+      --surface: #f6f8fa;
+      --text: #1f2328;
+      --muted: #59636e;
+      --border: #d0d7de;
+      --accent: #0969da;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0d1117;
+        --surface: #161b22;
+        --text: #e6edf3;
+        --muted: #9198a1;
+        --border: #30363d;
+        --accent: #58a6ff;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
+    }
+    main {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 40px 20px 64px;
+    }
+    header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 20px;
+      margin-bottom: 28px;
+    }
+    h1 {
+      font-size: 1.9rem;
+      line-height: 1.25;
+      margin: 0 0 8px;
+      letter-spacing: -0.02em;
+    }
+    .meta {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+    h2 {
+      font-size: 1.25rem;
+      margin: 30px 0 10px;
+      padding-top: 6px;
+      line-height: 1.35;
+    }
+    p { margin: 0 0 12px; }
+    ul {
+      margin: 8px 0 16px;
+      padding-left: 22px;
+    }
+    li { margin-bottom: 8px; }
+    .callout {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin: 20px 0;
+    }
+    .callout h2 {
+      margin-top: 0;
+      padding-top: 0;
+    }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.88em;
+      background: var(--surface);
+      padding: 1px 5px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+    }
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    a:hover { text-decoration: underline; }
+    footer {
+      margin-top: 40px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Privacy Policy — Audio Visualize (音之画)</h1>
+      <p class="meta"><strong>Developer:</strong> Audio Visualize Developer &middot; <strong>Effective / Last Updated:</strong> November 28, 2026</p>
+    </header>
+
+    <section id="overview">
+      <h2>1. Overview and Core Principles</h2>
+      <p>Audio Visualize (also known as 音之画) is a local-first, real-time music visualization and creative rendering application for Apple platforms. Protecting your privacy is a core architectural principle of the app: all audio analysis, visual rendering, camera processing, and TrueDepth 3D face sculpting are performed directly on your device.</p>
+      <p>We do not operate backend servers to collect or store your personal data, we do not require developer accounts or sign-ins, and we do not sell or share your personal information with third parties.</p>
+    </section>
+
+    <section id="not-collected">
+      <h2>2. Information We Do Not Collect</h2>
+      <ul>
+        <li><strong>No developer user accounts:</strong> Audio Visualize does not require you to create an account or submit your name, phone number, or email address to use the app.</li>
+        <li><strong>No advertising, analytics, or crash-tracking SDKs:</strong> The app does not embed third-party advertising networks, behavioral tracking SDKs, or external analytics SDKs.</li>
+        <li><strong>No cloud upload of your audio, video, or face data:</strong> Music files, microphone audio, camera frames, custom artwork, recordings, and face geometry remain strictly on your device.</li>
+      </ul>
+    </section>
+
+    <section id="face-data-truedepth" class="callout">
+      <h2>3. Face Data and TrueDepth API</h2>
+      <p>Audio Visualize offers an optional custom 3D face sculpting feature inside the Voxel Face visualizer effect (accessible from Voxel Face Effect Settings &rarr; Face &rarr; Edit Face &rarr; Capture). This feature is strictly opt-in and only runs when you explicitly initiate a capture and grant Camera permission.</p>
+      <ul>
+        <li><strong>What data is collected:</strong> During a brief capture session (approximately 1.4 seconds / at least 45 stable frames), the app uses Apple's ARKit (<code>ARFaceTrackingConfiguration</code>) and the TrueDepth front camera to obtain face-local 3D mesh geometry (<code>ARFaceAnchor.geometry</code> vertices and triangle indices), calibrated front-surface depth offsets (<code>AVDepthData</code>), and sampled grayscale facial luminance values. Facial expression <code>blendShapes</code> are checked transiently in memory solely to verify frame stability (head angle, eyes open, mouth closed) and are immediately discarded. No raw photographs, live camera video frames, or biometric or authentication identifiers are ever saved or retained.</li>
+        <li><strong>How the data is used:</strong> This geometric and luminance data is used exclusively on-device to generate a stylized 3D voxel face sculpture for music visualization rendering and visual effects. It is never used for user identification, authentication, profiling, tracking, analytics, advertising, or machine learning training.</li>
+        <li><strong>Storage and third-party sharing:</strong> All TrueDepth capture processing and storage stay strictly on your device inside the app's local sandbox. Face data is never transmitted to our servers, never synced to cloud storage by the app, and never shared with any third parties. Unapplied capture drafts remain in volatile memory only and are discarded if you dismiss the editor without tapping Apply. Only when you tap Apply is the quantized geometric and luminance data saved locally in your app settings (and within any local presets or creator projects you explicitly save on your device).</li>
+        <li><strong>Retention and deletion:</strong> Locally saved face geometry remains on your device only until you delete or replace it. You can permanently delete it at any time by selecting "Restore Default Face" and tapping "Apply" in the Voxel Face editor, capturing a new face to overwrite it, deleting any local presets or creator projects that reference the custom face, or uninstalling the app.</li>
+      </ul>
+    </section>
+
+    <section id="permissions">
+      <h2>4. Device Permissions and On-Device Processing</h2>
+      <p>Each system permission requested by Audio Visualize is optional and requested only when you use the corresponding feature:</p>
+      <ul>
+        <li><strong>Camera:</strong> Used solely for live camera visualizer effects and the optional Voxel Face 3D sculpting capture described above. Video frames are processed in real time on-device and are not uploaded or stored by us.</li>
+        <li><strong>Microphone:</strong> Used to analyze ambient or speaker audio in real time (spectrum, beat, and tempo) to drive visuals. Audio buffers are processed in memory on-device and are never uploaded or transmitted off your device unless you intentionally save a local screen recording.</li>
+        <li><strong>Apple Music and Media Library:</strong> When enabled by you, uses Apple's MusicKit framework to read your Apple Music / local media library, play previews or subscribed tracks, and display album artwork. Authentication and media access are managed directly by Apple.</li>
+        <li><strong>Photo Library:</strong> Add-only access is requested when you choose to save a recorded visualizer video or snapshot to Photos; system photo pickers allow you to select an image from your library solely to apply as local artwork inside app effects or player covers (saved locally in the app sandbox).</li>
+        <li><strong>Local Network (Bonjour):</strong> Used exclusively to discover and synchronize user-selected Philips Hue, LIFX, and Nanoleaf smart lights on your local Wi-Fi network. Local bridge credentials are stored securely on-device and excluded from cloud backups.</li>
+      </ul>
+    </section>
+
+    <section id="online-services">
+      <h2>5. Optional Online Features and Third-Party Services</h2>
+      <p>Core visualization of local and built-in audio works completely offline. When you use optional online features, the app connects directly from your device to the relevant service:</p>
+      <ul>
+        <li><strong>Synchronized Lyrics (LRCLIB):</strong> When fetching synced lyrics, non-personal track metadata (song title, artist, album, and duration) may be queried against the public <a href="https://lrclib.net/" rel="noopener noreferrer">LRCLIB</a> API without any user or device identifiers.</li>
+        <li><strong>Artwork, Previews, and Version Check (Apple):</strong> Searches and lookups for Apple Music metadata, 30-second previews, cover art, and App Store version availability connect directly to Apple's iTunes / Apple Music endpoints (<code>itunes.apple.com</code>, <code>api.music.apple.com</code>).</li>
+        <li><strong>Online Radio:</strong> Where Radio features are enabled for your region, station directory queries connect to the public <a href="https://www.radio-browser.info/" rel="noopener noreferrer">Radio Browser</a> directory, and audio streams connect directly to the public broadcast URL you select.</li>
+        <li><strong>Optional Experimental Web Music Sources:</strong> In supported Chinese locales, users may optionally sign into supported third-party web music services (such as NetEase Cloud Music or QQ Music) inside an in-app web session. Your session cookies remain stored locally on your device strictly to fetch playlists and play music on your behalf, and can be removed at any time by signing out.</li>
+        <li><strong>In-App Purchases:</strong> Pro subscriptions and lifetime unlocks are processed solely by Apple via StoreKit and the App Store. We never receive or store your payment card or Apple Account billing credentials.</li>
+        <li><strong>External Links:</strong> The About and Paywall screens include optional links to our Discord community and Apple's Standard EULA / App Store review pages. Visiting external websites is governed by those websites' respective privacy policies.</li>
+      </ul>
+    </section>
+
+    <section id="retention-security">
+      <h2>6. Local Storage, Retention, and Security</h2>
+      <p>Imported audio files, lyrics files, custom effect/cover images, parameter presets, creator projects, light-sync configurations, and optional saved face models are stored locally within the iOS application sandbox on your device. Sensitive local smart-light tokens and artwork caches are excluded from cloud backups. You remain in full control of this local data and can remove it at any time inside the app or by deleting Audio Visualize from your device.</p>
+    </section>
+
+    <section id="children">
+      <h2>7. Children's Privacy</h2>
+      <p>Audio Visualize does not knowingly collect personal information from children under the age of 13 (or the equivalent minimum age in your jurisdiction). Because the app does not collect or transmit personal account or face data to developer servers, no children's personal data is maintained by us. If you believe a child has submitted personal information via email support, please contact us so we can promptly delete that correspondence.</p>
+    </section>
+
+    <section id="changes">
+      <h2>8. Changes to This Privacy Policy</h2>
+      <p>We may update this Privacy Policy from time to time to reflect app improvements or legal requirements. Any updates will be published at this URL with a revised Effective / Last Updated date.</p>
+    </section>
+
+    <section id="contact">
+      <h2>9. Contact Us</h2>
+      <p>If you have any questions about this Privacy Policy, TrueDepth Face Data handling, or privacy practices in Audio Visualize, please contact us:</p>
+      <ul>
+        <li><strong>Email:</strong> <a href="mailto:proxima.centauri0@gmail.com">proxima.centauri0@gmail.com</a></li>
+        <li><strong>Community:</strong> <a href="https://discord.gg/yPZuFk3Wzq" rel="noopener noreferrer">Discord Community</a></li>
+      </ul>
+    </section>
+
+    <footer>
+      <p>&copy; 2026 Audio Visualize (音之画). All rights reserved.</p>
+    </footer>
+  </main>
+</body>
+</html>
