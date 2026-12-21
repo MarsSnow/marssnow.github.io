@@ -104,68 +104,65 @@
   <main>
     <header>
       <h1>Privacy Policy — Audio Visualize (音之画)</h1>
-      <p class="meta"><strong>Developer:</strong> Audio Visualize Developer &middot; <strong>Effective / Last Updated:</strong> November 28, 2026</p>
+      <p class="meta"><strong>Developer:</strong> Audio Visualize Developer &middot; <strong>Effective / Last Updated:</strong> December 21, 2026</p>
     </header>
 
     <section id="overview">
-      <h2>1. Overview and Core Principles</h2>
-      <p>Audio Visualize (also known as 音之画) is a local-first, real-time music visualization and creative rendering application for Apple platforms. Protecting your privacy is a core architectural principle of the app: all audio analysis, visual rendering, camera processing, and TrueDepth 3D face sculpting are performed directly on your device.</p>
-      <p>We do not operate backend servers to collect or store your personal data, we do not require developer accounts or sign-ins, and we do not sell or share your personal information with third parties.</p>
+      <h2>1. How Audio Visualize works</h2>
+      <p>Audio Visualize (音之画) turns music and sound into visuals on your device. You can use built-in music and local audio files offline without creating an account. Audio analysis, visual rendering, camera processing and 3D face sculpting run on your device.</p>
+      <p>When your device is online, the app may automatically look up lyrics and cover art while you play a track, including a local file. These requests can include the track title, which may come from the file name. <a href="#online-services">Section 5</a> explains what each service receives.</p>
     </section>
 
     <section id="not-collected">
-      <h2>2. Information We Do Not Collect</h2>
-      <ul>
-        <li><strong>No developer user accounts:</strong> Audio Visualize does not require you to create an account or submit your name, phone number, or email address to use the app.</li>
-        <li><strong>No advertising, analytics, or crash-tracking SDKs:</strong> The app does not embed third-party advertising networks, behavioral tracking SDKs, or external analytics SDKs.</li>
-        <li><strong>No cloud upload of your audio, video, or face data:</strong> Music files, microphone audio, camera frames, custom artwork, recordings, and face geometry remain strictly on your device.</li>
-      </ul>
+      <h2>2. What the developer receives</h2>
+      <p>We do not operate servers that receive your music files, microphone recordings, camera frames, artwork, exported videos or face models. We do not sell personal information or use third-party advertising or analytics SDKs to track you.</p>
+      <p>If you contact us, we receive the contact details, message and attachments you choose to send. We use them to respond to your request. Please avoid sending sensitive files. You can <a href="#contact">contact us</a> to request deletion of your correspondence.</p>
     </section>
 
     <section id="face-data-truedepth" class="callout">
       <h2>3. Face Data and TrueDepth API</h2>
       <p>Audio Visualize offers an optional custom 3D face sculpting feature inside the Voxel Face visualizer effect (accessible from Voxel Face Effect Settings &rarr; Face &rarr; Edit Face &rarr; Capture). This feature is strictly opt-in and only runs when you explicitly initiate a capture and grant Camera permission.</p>
       <ul>
-        <li><strong>What data is collected:</strong> During a brief capture session (approximately 1.4 seconds / at least 45 stable frames), the app uses Apple's ARKit (<code>ARFaceTrackingConfiguration</code>) and the TrueDepth front camera to obtain face-local 3D mesh geometry (<code>ARFaceAnchor.geometry</code> vertices and triangle indices), calibrated front-surface depth offsets (<code>AVDepthData</code>), and sampled grayscale facial luminance values. Facial expression <code>blendShapes</code> are checked transiently in memory solely to verify frame stability (head angle, eyes open, mouth closed) and are immediately discarded. No raw photographs, live camera video frames, or biometric or authentication identifiers are ever saved or retained.</li>
+        <li><strong>What data is collected:</strong> During a brief capture session (approximately 1.4 seconds / at least 45 stable frames), the app uses Apple's ARKit (<code>ARFaceTrackingConfiguration</code>) and the TrueDepth front camera to obtain face-local 3D mesh geometry (<code>ARFaceAnchor.geometry</code> vertices and triangle indices), calibrated front-surface depth offsets (<code>AVDepthData</code>), and sampled grayscale facial luminance values. Facial expression <code>blendShapes</code> are checked transiently in memory solely to verify frame stability (head angle, eyes open, mouth closed) and are immediately discarded. The face capture tool does not save raw photographs or video frames or create an identifier for authentication.</li>
         <li><strong>How the data is used:</strong> This geometric and luminance data is used exclusively on-device to generate a stylized 3D voxel face sculpture for music visualization rendering and visual effects. It is never used for user identification, authentication, profiling, tracking, analytics, advertising, or machine learning training.</li>
-        <li><strong>Storage and third-party sharing:</strong> All TrueDepth capture processing and storage stay strictly on your device inside the app's local sandbox. Face data is never transmitted to our servers, never synced to cloud storage by the app, and never shared with any third parties. Unapplied capture drafts remain in volatile memory only and are discarded if you dismiss the editor without tapping Apply. Only when you tap Apply is the quantized geometric and luminance data saved locally in your app settings (and within any local presets or creator projects you explicitly save on your device).</li>
-        <li><strong>Retention and deletion:</strong> Locally saved face geometry remains on your device only until you delete or replace it. You can permanently delete it at any time by selecting "Restore Default Face" and tapping "Apply" in the Voxel Face editor, capturing a new face to overwrite it, deleting any local presets or creator projects that reference the custom face, or uninstalling the app.</li>
+        <li><strong>Storage and third-party sharing:</strong> The app processes TrueDepth data locally and does not send the underlying face geometry or luminance data to the developer or other services. A recording you choose to share may show the rendered sculpture. Unapplied capture drafts remain in volatile memory only and are discarded if you dismiss the editor without tapping Apply. Only when you tap Apply is the quantized geometric and luminance data saved locally in your app settings (and within any local presets or creator projects you explicitly save on your device).</li>
+        <li><strong>Retention and deletion:</strong> The app keeps the saved model until you replace or remove it. To remove the active model, select “Restore Default Face” and tap “Apply” in the Voxel Face editor. Also delete any saved presets or projects containing copies of that model. Deleting the app removes its local data.</li>
       </ul>
     </section>
 
     <section id="permissions">
-      <h2>4. Device Permissions and On-Device Processing</h2>
-      <p>Each system permission requested by Audio Visualize is optional and requested only when you use the corresponding feature:</p>
+      <h2>4. Permissions and controls</h2>
       <ul>
-        <li><strong>Camera:</strong> Used solely for live camera visualizer effects and the optional Voxel Face 3D sculpting capture described above. Video frames are processed in real time on-device and are not uploaded or stored by us.</li>
-        <li><strong>Microphone:</strong> Used to analyze ambient or speaker audio in real time (spectrum, beat, and tempo) to drive visuals. Audio buffers are processed in memory on-device and are never uploaded or transmitted off your device unless you intentionally save a local screen recording.</li>
-        <li><strong>Apple Music and Media Library:</strong> When enabled by you, uses Apple's MusicKit framework to read your Apple Music / local media library, play previews or subscribed tracks, and display album artwork. Authentication and media access are managed directly by Apple.</li>
-        <li><strong>Photo Library:</strong> Add-only access is requested when you choose to save a recorded visualizer video or snapshot to Photos; system photo pickers allow you to select an image from your library solely to apply as local artwork inside app effects or player covers (saved locally in the app sandbox).</li>
-        <li><strong>Local Network (Bonjour):</strong> Used exclusively to discover and synchronize user-selected Philips Hue, LIFX, and Nanoleaf smart lights on your local Wi-Fi network. Local bridge credentials are stored securely on-device and excluded from cloud backups.</li>
+        <li><strong>Camera.</strong> The app processes live camera frames on your device for visual effects and optional face capture. A video you record may include the visible camera effect.</li>
+        <li><strong>Microphone.</strong> The app analyzes sound around you to animate the visuals. If you record with microphone audio enabled, the video may include voices and other sounds nearby.</li>
+        <li><strong>Apple Music and Media Library.</strong> With your permission, the app can access songs, albums, playlists, recently played music and recommendations for browsing and playback. When you choose to do so, it can add music to your library and create or edit playlists. Apple manages sign-in and may sync library changes across your devices.</li>
+        <li><strong>Photos.</strong> The system picker gives the app access to the images you select for artwork or effects. The app requests add-only access to save a video or image to Photos.</li>
+        <li><strong>Local network.</strong> The app uses your local network to find, pair with and control compatible Philips Hue, LIFX and Nanoleaf lights. It stores pairing information locally to reconnect to your lights.</li>
       </ul>
+      <p>You can change these permissions in your device’s Settings under Privacy &amp; Security or the app’s settings. Turning off a permission can disable the related feature. It does not delete previously saved data or prevent all internet requests.</p>
     </section>
 
     <section id="online-services">
-      <h2>5. Optional Online Features and Third-Party Services</h2>
-      <p>Core visualization of local and built-in audio works completely offline. When you use optional online features, the app connects directly from your device to the relevant service:</p>
+      <h2>5. Online requests and third-party services</h2>
+      <p>The app connects directly to the services below. Like other internet services, they can receive your IP address and technical details of a request. Their privacy policies govern how they handle requests. You can play local or built-in audio with Wi-Fi and cellular data turned off to avoid online lookups.</p>
       <ul>
-        <li><strong>Synchronized Lyrics (LRCLIB):</strong> When fetching synced lyrics, non-personal track metadata (song title, artist, album, and duration) may be queried against the public <a href="https://lrclib.net/" rel="noopener noreferrer">LRCLIB</a> API without any user or device identifiers.</li>
-        <li><strong>Artwork, Previews, and Version Check (Apple):</strong> Searches and lookups for Apple Music metadata, 30-second previews, cover art, and App Store version availability connect directly to Apple's iTunes / Apple Music endpoints (<code>itunes.apple.com</code>, <code>api.music.apple.com</code>).</li>
-        <li><strong>Online Radio:</strong> Where Radio features are enabled for your region, station directory queries connect to the public <a href="https://www.radio-browser.info/" rel="noopener noreferrer">Radio Browser</a> directory, and audio streams connect directly to the public broadcast URL you select.</li>
-        <li><strong>Optional Experimental Web Music Sources:</strong> In supported Chinese locales, users may optionally sign into supported third-party web music services (such as NetEase Cloud Music or QQ Music) inside an in-app web session. Your session cookies remain stored locally on your device strictly to fetch playlists and play music on your behalf, and can be removed at any time by signing out.</li>
-        <li><strong>In-App Purchases:</strong> Pro subscriptions and lifetime unlocks are processed solely by Apple via StoreKit and the App Store. We never receive or store your payment card or Apple Account billing credentials.</li>
-        <li><strong>External Links:</strong> The About and Paywall screens include optional links to our Discord community and Apple's Standard EULA / App Store review pages. Visiting external websites is governed by those websites' respective privacy policies.</li>
+        <li><strong>Lyrics.</strong> When a track plays, the app may automatically request lyrics from <a href="https://lrclib.net/" rel="noopener noreferrer">LRCLIB</a>, including when a local track has no matching lyrics on your device. A query may contain the title, artist and duration, or the search terms you enter. The app does not send the audio file to LRCLIB.</li>
+        <li><strong>Music and artwork.</strong> Apple receives music searches, catalog identifiers and track details such as title and artist when the app looks up music, previews or artwork. Cover lookups can occur automatically. Apple Music also processes requests for playback and library changes. The app may store artwork and preview clips locally and analyze preview audio on your device to animate visuals.</li>
+        <li><strong>App updates.</strong> The app can send its App Store identifier and storefront region to Apple to check for available versions.</li>
+        <li><strong>Purchases.</strong> Apple handles subscriptions, lifetime purchases and billing. The app uses transaction and entitlement information from StoreKit to unlock purchases and restore access. We do not receive your payment card details or Apple Account password. See <a href="https://www.apple.com/legal/privacy/" rel="noopener noreferrer">Apple’s Privacy Policy</a>.</li>
+        <li><strong>External links and sharing.</strong> Opening a website or community link, such as Discord, connects you to that service. If you share a video or other file, the destination you choose receives that content.</li>
       </ul>
     </section>
 
     <section id="retention-security">
-      <h2>6. Local Storage, Retention, and Security</h2>
-      <p>Imported audio files, lyrics files, custom effect/cover images, parameter presets, creator projects, light-sync configurations, and optional saved face models are stored locally within the iOS application sandbox on your device. Sensitive local smart-light tokens and artwork caches are excluded from cloud backups. You remain in full control of this local data and can remove it at any time inside the app or by deleting Audio Visualize from your device.</p>
+      <h2>6. Keeping and deleting your data</h2>
+      <p>The app stores imported files, playback history, preferences, presets, projects, saved face models and lighting settings locally. It may also keep copies of lyrics, artwork, audio previews and analysis results to reuse them. Caches can be cleared or replaced over time.</p>
+      <p>Use the app’s removal controls where available, or delete the app to remove its local data. Offloading the app can leave documents and data on the device. Files you saved to Photos or Files, shared copies, device backups and changes to your Apple Music library are managed separately. Use the corresponding app or service to remove them. Your device and cloud settings determine whether system backups or Photos sync are enabled.</p>
     </section>
 
     <section id="children">
       <h2>7. Children's Privacy</h2>
-      <p>Audio Visualize does not knowingly collect personal information from children under the age of 13 (or the equivalent minimum age in your jurisdiction). Because the app does not collect or transmit personal account or face data to developer servers, no children's personal data is maintained by us. If you believe a child has submitted personal information via email support, please contact us so we can promptly delete that correspondence.</p>
+      <p>Audio Visualize does not knowingly collect personal information from children under the age of 13 (or the equivalent minimum age in your jurisdiction). If you believe a child has submitted personal information via email support, please contact us so we can promptly delete that correspondence.</p>
     </section>
 
     <section id="changes">
