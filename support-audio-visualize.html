@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Audio Visualize (音之画) — Support &amp; Guide</title>
+  <meta name="description" content="Official support, FAQ, and feature guide for Audio Visualize (音之画) on iPhone and iPad.">
+  <style>
+    :root {
+      --bg: #070a12;
+      --bg-accent: #0f1628;
+      --card: rgba(255, 255, 255, 0.055);
+      --card-hover: rgba(255, 255, 255, 0.085);
+      --border: rgba(255, 255, 255, 0.12);
+      --text: #f3f6fc;
+      --muted: #9ba6ba;
+      --mint: #5effc8;
+      --cyan: #4cc9ff;
+      --pink: #ff3e8a;
+      --gold: #ffb84d;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0;
+      background:
+        radial-gradient(900px 500px at 15% -5%, rgba(255, 62, 138, 0.16), transparent 60%),
+        radial-gradient(850px 520px at 88% 5%, rgba(76, 201, 255, 0.16), transparent 60%),
+        radial-gradient(700px 500px at 50% 100%, rgba(94, 255, 200, 0.08), transparent 65%),
+        var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+    .wrap {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 28px 20px 72px;
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 36px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 1.08rem;
+      letter-spacing: -0.01em;
+    }
+    .logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: linear-gradient(145deg, #ffffff, #e6f0fa);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+      flex-shrink: 0;
+    }
+    .lang-switch {
+      display: inline-flex;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+    .lang-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .lang-btn.active {
+      background: rgba(255, 255, 255, 0.16);
+      color: var(--text);
+    }
+    .hero {
+      background: linear-gradient(160deg, rgba(255,255,255,0.08), rgba(255,255,255,0.03));
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 36px 30px;
+      margin-bottom: 32px;
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+    }
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #061018;
+      background: linear-gradient(90deg, var(--mint), var(--cyan));
+      padding: 4px 11px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    h1 {
+      font-size: clamp(1.75rem, 4vw, 2.45rem);
+      line-height: 1.2;
+      margin: 0 0 12px;
+      letter-spacing: -0.025em;
+    }
+    .subtitle {
+      color: var(--muted);
+      font-size: 1.04rem;
+      margin: 0 0 24px;
+      max-width: 680px;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.94rem;
+      text-decoration: none;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); opacity: 0.94; }
+    .btn-primary {
+      background: linear-gradient(90deg, var(--mint), var(--cyan));
+      color: #041017;
+    }
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.09);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    h2 {
+      font-size: 1.32rem;
+      margin: 38px 0 16px;
+      letter-spacing: -0.015em;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 1.02rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    details.faq {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 20px;
+      transition: background 0.18s ease;
+    }
+    details.faq[open] {
+      background: var(--card-hover);
+    }
+    details.faq summary {
+      font-weight: 600;
+      font-size: 0.98rem;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    details.faq summary::-webkit-details-marker { display: none; }
+    details.faq summary::after {
+      content: "+";
+      color: var(--cyan);
+      font-size: 1.25rem;
+      font-weight: 500;
+      line-height: 1;
+    }
+    details.faq[open] summary::after { content: "−"; }
+    details.faq p {
+      margin: 12px 0 0;
+      color: var(--muted);
+      font-size: 0.93rem;
+    }
+    .contact-box {
+      margin-top: 36px;
+      background: linear-gradient(145deg, rgba(76,201,255,0.1), rgba(94,255,200,0.06));
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+    }
+    .contact-box h2 { margin-top: 0; }
+    .contact-box p { margin: 0 0 12px; color: var(--muted); }
+    footer {
+      margin-top: 48px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+    footer a {
+      color: var(--cyan);
+      text-decoration: none;
+    }
+    footer a:hover { text-decoration: underline; }
+    [data-lang] { display: none; }
+    html[data-active-lang="zh"] [data-lang="zh"] { display: block; }
+    html[data-active-lang="zh"] span[data-lang="zh"],
+    html[data-active-lang="zh"] a[data-lang="zh"] { display: inline-flex; }
+    html[data-active-lang="en"] [data-lang="en"] { display: block; }
+    html[data-active-lang="en"] span[data-lang="en"],
+    html[data-active-lang="en"] a[data-lang="en"] { display: inline-flex; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="topbar">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 32 32" fill="none">
+            <rect x="3" y="11" width="3.2" height="10" rx="1.6" fill="#FF2E7E"/>
+            <rect x="8" y="6" width="3.2" height="20" rx="1.6" fill="#FF7A2F"/>
+            <rect x="13" y="4" width="3.2" height="24" rx="1.6" fill="#FFB800"/>
+            <rect x="18" y="7" width="3.2" height="18" rx="1.6" fill="#18E299"/>
+            <rect x="23" y="9" width="3.2" height="14" rx="1.6" fill="#00B2FF"/>
+          </svg>
+        </div>
+        <span data-lang="zh">音之画 · Audio Visualize</span>
+        <span data-lang="en">Audio Visualize</span>
+      </div>
+      <div class="lang-switch" role="group" aria-label="Language switcher">
+        <button type="button" class="lang-btn" id="btn-zh" onclick="setLang('zh')">中文</button>
+        <button type="button" class="lang-btn" id="btn-en" onclick="setLang('en')">English</button>
+      </div>
+    </nav>
+
+    <!-- CHINESE CONTENT -->
+    <div data-lang="zh">
+      <section class="hero">
+        <span class="badge">iPhone &amp; iPad 原生支持</span>
+        <h1>把音乐变成会呼吸的光影</h1>
+        <p class="subtitle">集 3D 与像素艺术可视化、拟物黑胶歌词唱机、内置均衡器（EQ）、智能灯光同步、大屏纯净舞台投屏与高清 MV 视频导出于一体。官方技术支持与使用指南。</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://apps.apple.com/app/id1665811859">前往 App Store 下载</a>
+          <a class="btn btn-secondary" href="mailto:proxima.centauri0@gmail.com?subject=%E9%9F%B3%E4%B9%8B%E7%94%BB%20App%20%E5%8F%8D%E9%A6%88">发送邮件反馈</a>
+        </div>
+      </section>
+
+      <h2>核心功能亮点</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>3D 与像素艺术场景</h3>
+          <p>内置星月夜、石窟、樱花、水族馆等像素高斯世界，以及音乐物理小球、流光乐谱、流动彩墨、经典幻彩与相机实时互动。</p>
+        </div>
+        <div class="card">
+          <h3>黑胶唱机、3D 歌词与均衡器</h3>
+          <p>拟物黑胶唱盘与摆动唱臂，支持专辑封面粒子化与立体歌词，内置均衡器（EQ）可自由调节低频与高频听感。</p>
+        </div>
+        <div class="card">
+          <h3>高清横竖屏视频导出</h3>
+          <p>一键录制音乐可视化画面并实时预览，支持导出高清横屏 MV 或竖屏短视频保存至相册与分享。</p>
+        </div>
+        <div class="card">
+          <h3>麦克风拾音与多音源</h3>
+          <p>支持导入无 DRM 本地无损/常用音频、内置经典曲目、Apple Music 播放，以及灵敏度可调的麦克风实时环境拾音。</p>
+        </div>
+        <div class="card">
+          <h3>智能灯光局域网同步</h3>
+          <p>连接同一 Wi-Fi 下的 Philips Hue、LIFX 或 Nanoleaf 智能灯具，让房间灯光色彩随音乐鼓点与旋律实时律动。</p>
+        </div>
+        <div class="card">
+          <h3>纯净大屏舞台投屏</h3>
+          <p>连接外接显示器、投影仪或电视时自动启用无按钮干扰的纯净舞台画面，轻松打造桌面摆台与派对现场。</p>
+        </div>
+      </div>
+
+      <h2>常见问题解答（FAQ）</h2>
+      <div class="faq-list">
+        <details class="faq" open>
+          <summary>1. 开启麦克风模式后，画面反应微弱或不动怎么办？</summary>
+          <p>请先在系统「设置 → 隐私与安全性 → 麦克风」中确认已允许「音之画」访问麦克风；随后在应用底部的「调节」参数面板中调高<strong>「灵敏度」</strong>滑块，并将手机适当靠近音箱外放音源，画面即可随节拍灵动响应。</p>
+        </details>
+        <details class="faq">
+          <summary>2. 购买「终身 Pro 会员」后，可以在我的 iPad 和其他 iPhone 上共用吗？</summary>
+          <p>可以。终身 Pro 会员为一次买断、永久有效（无自动续费）。只要在您的其他 iPhone 或 iPad 上登录<strong>同一个 Apple 账号</strong>，打开应用内的 Pro 会员页点击<strong>「恢复购买」</strong>，即可免费同步终身会员权益。</p>
+        </details>
+        <details class="faq">
+          <summary>3. 从周/月/年订阅升级为「终身 Pro 会员」后，原订阅会自动取消吗？</summary>
+          <p>由于 App Store 将一次性买断与自动续期订阅独立结算，购买终身会员并不会自动关闭您原有的订阅续费。升级终身买断后，请前往系统「设置 → Apple 账号 → 订阅」手动取消原订阅，避免下个周期重复扣费。</p>
+        </details>
+        <details class="faq">
+          <summary>4. 如何连接 Philips Hue / LIFX / Nanoleaf 智能灯光？</summary>
+          <p>请确保手机与智能灯具连接在同一局域网 Wi-Fi 下，并在系统设置中允许本应用的「本地网络」权限。打开主界面工具菜单中的「灯光同步」，按提示搜索桥接器或灯具完成配对即可。</p>
+        </details>
+        <details class="faq">
+          <summary>5. 为什么播放 Apple Music 完整歌曲时导出的视频没有原声音轨？</summary>
+          <p>受 Apple Music 数字版权保护（DRM）限制，流媒体完整歌曲无法直接内录进导出视频文件。若您需要录制包含清晰音乐声的视频，请导入不受 DRM 保护的本地音频文件（如 MP3 / M4A / FLAC / WAV），或使用麦克风外放拾音模式录制。</p>
+        </details>
+      </div>
+
+      <section class="contact-box">
+        <h2>联系与技术支持</h2>
+        <p>遇到任何使用问题、设备兼容疑问或功能建议，欢迎直接发邮件联系开发团队，我们通常会在 1～2 个工作日内回复：</p>
+        <p><strong>官方支持邮箱：</strong><a href="mailto:proxima.centauri0@gmail.com" style="color:var(--mint);">proxima.centauri0@gmail.com</a></p>
+      </section>
+    </div>
+
+    <!-- ENGLISH CONTENT -->
+    <div data-lang="en">
+      <section class="hero">
+        <span class="badge">Native for iPhone &amp; iPad</span>
+        <h1>Turn Music Into Light That Breathes</h1>
+        <p class="subtitle">3D &amp; pixel-art music visualizers, a tactile vinyl turntable with 3D lyrics, built-in equalizer (EQ), smart light sync, clean Stage Display output, and HD music video export. Official Support &amp; User Guide.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://apps.apple.com/app/id1665811859">Download on the App Store</a>
+          <a class="btn btn-secondary" href="mailto:proxima.centauri0@gmail.com?subject=Audio%20Visualize%20Support">Email Support</a>
+          <a class="btn btn-secondary" href="https://discord.gg/mXNzKaDTjT">Join Discord Community</a>
+        </div>
+      </section>
+
+      <h2>Key Features</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>3D &amp; Pixel-Art Worlds</h3>
+          <p>Explore dozens of 3D landscapes, pixel scenes (Starry Night, Grotto, Blossom, Aquarium), Musical Marbles, Luminous Score, flowing ink, and live camera visuals.</p>
+        </div>
+        <div class="card">
+          <h3>Vinyl Player, 3D Lyrics &amp; EQ</h3>
+          <p>Switch to a turntable with moving tonearm, particle album art, and spatial 3D lyrics. Fine-tune bass and treble with the built-in equalizer.</p>
+        </div>
+        <div class="card">
+          <h3>HD Landscape &amp; Vertical Export</h3>
+          <p>Record and preview visualizations effortlessly, and export crisp horizontal music videos or vertical social clips in HD.</p>
+        </div>
+        <div class="card">
+          <h3>Local Audio, Apple Music &amp; Mic</h3>
+          <p>Import DRM-free local tracks, play built-in melodies, connect Apple Music, or use live microphone pickup with adjustable sensitivity.</p>
+        </div>
+        <div class="card">
+          <h3>Smart Light Sync</h3>
+          <p>Sync compatible Philips Hue, LIFX, and Nanoleaf lights over your local Wi-Fi network so your room pulses in color with every beat.</p>
+        </div>
+        <div class="card">
+          <h3>Clean Stage Display</h3>
+          <p>Connect an external monitor, projector, or TV via AirPlay / cable for a distraction-free, UI-free visual canvas.</p>
+        </div>
+      </div>
+
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <details class="faq" open>
+          <summary>1. Live microphone mode isn’t reacting strongly to my music—how do I fix it?</summary>
+          <p>First, make sure Microphone access is enabled under <em>iOS Settings → Privacy &amp; Security → Microphone → Audio Visualize</em>. Next, open the bottom <strong>Adjust</strong> panel inside the app and raise the <strong>Sensitivity</strong> slider so quieter room speakers drive the visuals vividly.</p>
+        </details>
+        <details class="faq">
+          <summary>2. Does a Lifetime Pro purchase work across both my iPhone and iPad?</summary>
+          <p>Yes! Lifetime Pro is a one-time purchase with no recurring fees. Sign in with the <strong>same Apple Account</strong> on any of your iPhones or iPads, open the Pro screen, and tap <strong>Restore Purchases</strong> to unlock everything at no extra cost.</p>
+        </details>
+        <details class="faq">
+          <summary>3. If I upgrade from a subscription to Lifetime Pro, does my old subscription cancel automatically?</summary>
+          <p>Apple manages one-time purchases separately from auto-renewable subscriptions. After purchasing Lifetime Pro, please open <em>iOS Settings → Apple Account → Subscriptions</em> and cancel auto-renewal on your previous plan so you aren’t billed again.</p>
+        </details>
+        <details class="faq">
+          <summary>4. How do I sync Philips Hue, LIFX, or Nanoleaf smart lights?</summary>
+          <p>Connect your iPhone/iPad to the same local Wi-Fi network as your lights and grant <em>Local Network</em> permission when prompted. Open the main tools menu, select <strong>Light Sync</strong>, and follow the pairing steps for your bridge or panels.</p>
+        </details>
+        <details class="faq">
+          <summary>5. Why can’t full Apple Music tracks be recorded directly into exported video audio?</summary>
+          <p>Full streaming songs from Apple Music are protected by DRM and cannot be mixed directly into exported video files. To export videos with embedded audio, import DRM-free local audio files (MP3, M4A, WAV, FLAC) or record using Microphone pickup mode.</p>
+        </details>
+      </div>
+
+      <section class="contact-box">
+        <h2>Contact &amp; Support</h2>
+        <p>Have a bug report, billing question, or feature request? Reach out directly and we’ll get back to you within 1–2 business days:</p>
+        <p><strong>Email:</strong> <a href="mailto:proxima.centauri0@gmail.com" style="color:var(--mint);">proxima.centauri0@gmail.com</a> &nbsp;·&nbsp; <strong>Community:</strong> <a href="https://discord.gg/mXNzKaDTjT" style="color:var(--cyan);">Discord Server</a></p>
+      </section>
+    </div>
+
+    <footer>
+      <div>© 2026 Audio Visualize (音之画). All rights reserved.</div>
+      <div>
+        <a href="https://marssnow.github.io/privacy-audio-visualize.html">Privacy Policy / 隐私政策</a>
+        &nbsp;·&nbsp;
+        <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms of Use (EULA)</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    function setLang(lang) {
+      var target = (lang === 'zh') ? 'zh' : 'en';
+      document.documentElement.setAttribute('data-active-lang', target);
+      document.documentElement.setAttribute('lang', target === 'zh' ? 'zh-CN' : 'en');
+      document.getElementById('btn-zh').classList.toggle('active', target === 'zh');
+      document.getElementById('btn-en').classList.toggle('active', target === 'en');
+    }
+    (function initLang() {
+      var params = new URLSearchParams(window.location.search);
+      var q = params.get('lang');
+      if (q === 'zh' || q === 'en') {
+        setLang(q);
+        return;
+      }
+      var nav = (navigator.language || '').toLowerCase();
+      setLang(nav.indexOf('zh') === 0 ? 'zh' : 'en');
+    })();
+  </script>
+</body>
+</html>
