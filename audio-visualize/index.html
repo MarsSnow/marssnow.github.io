@@ -2,130 +2,795 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="apple-itunes-app" content="app-id=1665811859">
+  <meta name="theme-color" content="#05070e">
   <title>Audio Visualize (音之画)</title>
-  <meta name="description" content="Open Audio Visualize (音之画) on iPhone and iPad — 3D &amp; pixel music visualizers, Musical Marbles, vinyl turntable, lyrics, and HD music video export.">
+  <meta name="description" content="Turn music into living 3D &amp; pixel-art light on iPhone and iPad — Musical Marbles, True Form, New Year Fireworks, Vinyl Turntable &amp; HD Export.">
+  <meta property="og:title" content="Audio Visualize · 音之画">
+  <meta property="og:description" content="Turn any song into a living 3D &amp; pixel music visualization on iPhone and iPad.">
+  <meta property="og:type" content="website">
   <style>
     :root {
-      --bg: #070a12;
-      --card: rgba(255, 255, 255, 0.06);
+      --bg: #05070e;
+      --c1: #5effc8;
+      --c2: #4cc9ff;
+      --c3: #ff3e8a;
+      --glass: rgba(12, 16, 28, 0.56);
+      --glass-strong: rgba(255, 255, 255, 0.08);
       --border: rgba(255, 255, 255, 0.14);
-      --text: #f3f6fc;
-      --muted: #9ba6ba;
-      --mint: #5effc8;
-      --cyan: #4cc9ff;
-      --pink: #ff3e8a;
+      --border-hi: rgba(255, 255, 255, 0.28);
+      --text: #f5f8ff;
+      --muted: rgba(226, 234, 250, 0.72);
+      --subtle: rgba(190, 204, 232, 0.56);
     }
-    * { box-sizing: border-box; }
-    body {
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
       margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Hiragino Sans GB", "Segoe UI", sans-serif;
+      overflow-x: hidden;
+    }
+    #stage {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      z-index: 0;
+    }
+    .vignette {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background:
+        radial-gradient(820px 460px at 14% 6%, color-mix(in srgb, var(--c3) 22%, transparent), transparent 64%),
+        radial-gradient(760px 520px at 88% 12%, color-mix(in srgb, var(--c2) 24%, transparent), transparent 64%),
+        radial-gradient(720px 520px at 50% 100%, color-mix(in srgb, var(--c1) 18%, transparent), transparent 68%),
+        radial-gradient(circle at 50% 45%, transparent 35%, rgba(4, 6, 12, 0.62) 100%);
+      transition: background 0.6s ease;
+    }
+    .shell {
+      position: relative;
+      z-index: 2;
       min-height: 100vh;
+      min-height: 100dvh;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 24px;
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Hiragino Sans GB", sans-serif;
-      color: var(--text);
-      background:
-        radial-gradient(900px 500px at 15% -5%, rgba(255, 62, 138, 0.18), transparent 60%),
-        radial-gradient(850px 520px at 88% 5%, rgba(76, 201, 255, 0.18), transparent 60%),
-        radial-gradient(700px 500px at 50% 100%, rgba(94, 255, 200, 0.10), transparent 65%),
-        var(--bg);
+      padding: max(20px, env(safe-area-inset-top)) 18px max(22px, env(safe-area-inset-bottom));
     }
-    main {
+    .card {
+      position: relative;
       width: 100%;
-      max-width: 460px;
-      background: var(--card);
+      max-width: 500px;
+      border-radius: 32px;
+      padding: 22px 22px 20px;
+      background: linear-gradient(155deg, rgba(22, 28, 46, 0.62), rgba(8, 11, 20, 0.72));
       border: 1px solid var(--border);
-      border-radius: 28px;
-      padding: 32px 26px 26px;
-      backdrop-filter: blur(24px);
-      -webkit-backdrop-filter: blur(24px);
-      text-align: center;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      box-shadow:
+        0 28px 80px rgba(0, 0, 0, 0.62),
+        inset 0 1px 0 rgba(255, 255, 255, 0.22),
+        0 0 60px color-mix(in srgb, var(--c2) 14%, transparent);
+      backdrop-filter: blur(28px) saturate(145%);
+      -webkit-backdrop-filter: blur(28px) saturate(145%);
+      overflow: hidden;
     }
-    .badge {
-      display: inline-block;
-      font-size: 12px;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--mint);
-      background: rgba(94, 255, 200, 0.12);
-      border: 1px solid rgba(94, 255, 200, 0.28);
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      border-radius: 32px;
+      padding: 1px;
+      background: linear-gradient(135deg,
+        color-mix(in srgb, var(--c1) 50%, transparent),
+        rgba(255, 255, 255, 0.14) 42%,
+        color-mix(in srgb, var(--c3) 45%, transparent));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .brand-orb {
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      position: relative;
+      flex-shrink: 0;
+      background: linear-gradient(135deg, var(--c1), var(--c2) 55%, var(--c3));
+      box-shadow: 0 0 22px color-mix(in srgb, var(--c2) 48%, transparent);
+      display: grid;
+      place-items: center;
+    }
+    .brand-orb svg {
+      width: 20px;
+      height: 20px;
+      fill: #050811;
+    }
+    .brand-name {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+    .brand-name strong {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+    .brand-name span {
+      font-size: 11px;
+      color: var(--subtle);
+    }
+    .lang-toggle {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.07);
+      color: var(--text);
       border-radius: 999px;
-      padding: 5px 12px;
-      margin-bottom: 16px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+    }
+    .lang-toggle:hover {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: var(--border-hi);
+    }
+    .lang-toggle:active { transform: scale(0.96); }
+
+    .hero {
+      text-align: center;
+      padding: 4px 4px 12px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      color: var(--c1);
+      background: color-mix(in srgb, var(--c1) 12%, rgba(255, 255, 255, 0.04));
+      border: 1px solid color-mix(in srgb, var(--c1) 34%, transparent);
+      border-radius: 999px;
+      padding: 5px 13px;
+      margin-bottom: 14px;
+      transition: color 0.35s ease, border-color 0.35s ease, background 0.35s ease;
+    }
+    .pill-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--c1);
+      box-shadow: 0 0 10px var(--c1);
+      animation: pulse 1.8s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.45); opacity: 0.55; }
     }
     h1 {
       margin: 0 0 10px;
-      font-size: 26px;
-      line-height: 1.25;
-      font-weight: 700;
+      font-size: clamp(27px, 6.2vw, 34px);
+      line-height: 1.18;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      background: linear-gradient(120deg, #ffffff 18%, var(--c1) 58%, var(--c2) 95%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      transition: opacity 0.2s ease;
     }
-    p {
-      margin: 0 0 24px;
-      font-size: 15px;
-      line-height: 1.6;
+    .desc {
+      margin: 0 auto 18px;
+      max-width: 400px;
+      font-size: 14.5px;
+      line-height: 1.62;
       color: var(--muted);
     }
+
+    .eq-wrap {
+      position: relative;
+      height: 54px;
+      margin: 0 0 20px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 14px;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .eq-wrap::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(8, 11, 20, 0.5), transparent 18%, transparent 82%, rgba(8, 11, 20, 0.5));
+      pointer-events: none;
+    }
+    .eq-bars {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      height: 36px;
+      gap: 4px;
+    }
+    .eq-bar {
+      flex: 1;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(180deg, var(--c1), var(--c2) 60%, var(--c3));
+      transform-origin: center;
+      transform: scaleY(0.18);
+      opacity: 0.9;
+      will-change: transform;
+    }
+
     .actions {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 11px;
     }
     .btn {
-      display: block;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
       width: 100%;
-      padding: 14px 18px;
-      border-radius: 16px;
+      min-height: 52px;
+      padding: 13px 18px;
+      border-radius: 18px;
       text-decoration: none;
-      font-size: 16px;
-      font-weight: 600;
-      transition: transform 0.15s ease, opacity 0.15s ease;
+      font-size: 15.5px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      transition: transform 0.16s ease, box-shadow 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+      overflow: hidden;
     }
-    .btn:active { transform: scale(0.98); }
+    .btn:active { transform: scale(0.975); }
     .btn-primary {
-      color: #061018;
-      background: linear-gradient(135deg, var(--mint), var(--cyan));
+      color: #050a12;
+      background: linear-gradient(130deg, var(--c1), var(--c2) 62%, #b6f0ff);
+      box-shadow: 0 10px 30px color-mix(in srgb, var(--c2) 34%, transparent);
+    }
+    .btn-primary:hover {
+      box-shadow: 0 14px 36px color-mix(in srgb, var(--c1) 42%, transparent);
+    }
+    .btn-primary::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -65%;
+      width: 45%;
+      height: 100%;
+      background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+      transform: skewX(-20deg);
+      animation: sheen 4.2s ease-in-out infinite;
+    }
+    @keyframes sheen {
+      0%, 72% { left: -65%; }
+      100% { left: 130%; }
     }
     .btn-secondary {
       color: var(--text);
-      background: rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.075);
       border: 1px solid var(--border);
     }
-    footer {
-      margin-top: 22px;
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.13);
+      border-color: var(--border-hi);
+    }
+    .btn svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    .showcase {
+      margin-top: 20px;
       padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.09);
+    }
+    .showcase-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      font-size: 12px;
+      color: var(--subtle);
+    }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+    .chip {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.045);
+      color: rgba(235, 242, 255, 0.84);
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+    .chip-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .chip:hover {
+      background: rgba(255, 255, 255, 0.11);
+      border-color: rgba(255, 255, 255, 0.26);
+    }
+    .chip.active {
+      color: #050a12;
+      font-weight: 700;
+      border-color: transparent;
+      background: linear-gradient(125deg, var(--c1), var(--c2));
+      box-shadow: 0 4px 16px color-mix(in srgb, var(--c2) 34%, transparent);
+    }
+    .chip.active .chip-dot {
+      background: #050a12 !important;
+    }
+
+    .highlights {
+      margin-top: 16px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .hi-item {
+      border-radius: 14px;
+      padding: 9px 8px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      text-align: center;
+    }
+    .hi-item strong {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 2px;
+    }
+    .hi-item span {
+      display: block;
+      font-size: 11px;
+      color: var(--subtle);
+      line-height: 1.3;
+    }
+
+    footer {
+      margin-top: 16px;
+      padding-top: 14px;
       border-top: 1px solid rgba(255, 255, 255, 0.08);
       display: flex;
+      align-items: center;
       justify-content: center;
       gap: 18px;
-      font-size: 13px;
+      font-size: 12.5px;
     }
     footer a {
-      color: var(--muted);
+      color: var(--subtle);
       text-decoration: none;
+      transition: color 0.2s ease;
     }
     footer a:hover { color: var(--text); }
+
+    @media (max-width: 380px) {
+      .card { padding: 18px 16px 16px; border-radius: 26px; }
+      .highlights { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .pill-dot, .btn-primary::after { animation: none; }
+    }
   </style>
 </head>
 <body>
-  <main>
-    <div class="badge" id="badge">Audio Visualize</div>
-    <h1 id="title">Audio Visualize</h1>
-    <p id="desc">Turn music into living 3D &amp; pixel-art light on iPhone and iPad.</p>
-    <div class="actions">
-      <a class="btn btn-primary" id="store-btn" href="https://apps.apple.com/app/id1665811859">Get on the App Store</a>
-      <a class="btn btn-secondary" id="open-btn" href="audiovisualize://open">Already installed? Open App</a>
-    </div>
-    <footer>
-      <a id="support-link" href="/support-audio-visualize.html">Support &amp; Guide</a>
-      <a id="privacy-link" href="/privacy-audio-visualize.html">Privacy Policy</a>
-    </footer>
-  </main>
+  <canvas id="stage" aria-hidden="true"></canvas>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <div class="shell">
+    <main class="card">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-orb" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M4 14h2.5v-4H4v4zm4.2 4h2.5V6H8.2v12zm4.2-2h2.5V8h-2.5v8zm4.2 3h2.5V5h-2.5v14z"/></svg>
+          </div>
+          <div class="brand-name">
+            <strong id="brand-title">Audio Visualize</strong>
+            <span id="brand-sub">iPhone · iPad · iPhone Duo</span>
+          </div>
+        </div>
+        <button class="lang-toggle" id="lang-btn" type="button">中文</button>
+      </header>
+
+      <section class="hero">
+        <div class="pill">
+          <span class="pill-dot"></span>
+          <span id="badge-text">Featured Scene</span>
+        </div>
+        <h1 id="title">Turn Music into Living Light</h1>
+        <p class="desc" id="desc">Experience 3D &amp; pixel-art worlds, Musical Marbles, True Form, vinyl lyrics and HD music video export on iPhone and iPad.</p>
+
+        <div class="eq-wrap" id="eq-wrap" title="Tap to pulse">
+          <div class="eq-bars" id="eq-bars"></div>
+        </div>
+
+        <div class="actions">
+          <a class="btn btn-primary" id="store-btn" href="https://apps.apple.com/app/id1665811859">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.79-.96 2.84 1.04.08 2.09-.52 2.72-1.3z"/></svg>
+            <span id="store-label">Get on the App Store</span>
+          </a>
+          <a class="btn btn-secondary" id="open-btn" href="audiovisualize://open">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
+            <span id="open-label">Already installed? Open App</span>
+          </a>
+        </div>
+      </section>
+
+      <section class="showcase">
+        <div class="showcase-head">
+          <span id="showcase-title">Explore Signature Visuals</span>
+          <span id="showcase-hint">Tap to preview mood</span>
+        </div>
+        <div class="chips" id="chips"></div>
+      </section>
+
+      <section class="highlights" aria-label="Highlights">
+        <div class="hi-item">
+          <strong id="hi1-t">100+ Visuals</strong>
+          <span id="hi1-s">3D · Pixel · Particles</span>
+        </div>
+        <div class="hi-item">
+          <strong id="hi2-t">HD Video Export</strong>
+          <span id="hi2-s">Landscape &amp; Vertical</span>
+        </div>
+        <div class="hi-item">
+          <strong id="hi3-t">Smart Light &amp; EQ</strong>
+          <span id="hi3-s">Hue · LIFX · Nanoleaf</span>
+        </div>
+      </section>
+
+      <footer>
+        <a id="support-link" href="/support-audio-visualize.html">Support &amp; Guide</a>
+        <a id="privacy-link" href="/privacy-audio-visualize.html">Privacy Policy</a>
+      </footer>
+    </main>
+  </div>
+
   <script>
     (function () {
+      var SCENES = {
+        "newyearfireworks": {
+          id: "newyearfireworks",
+          mode: "fireworks",
+          colors: ["#ffd166", "#ff4d8d", "#a855f7"],
+          badge: { zh: "跨年限定 · 免费畅玩", en: "New Year Special · Free" },
+          title: { zh: "新年烟花", en: "New Year Fireworks" },
+          short: { zh: "新年烟花", en: "Fireworks" },
+          desc: {
+            zh: "在璀璨夜空下听见漫天绽放。每一记鼓点都化作升空礼花与流光星雨，陪你迎接新年旋律。",
+            en: "Celebrate every beat with luminous fireworks bursting across a midnight sky in real time."
+          }
+        },
+        "aurorasnow": {
+          id: "aurorasnow",
+          mode: "waves",
+          colors: ["#5effc8", "#38bdf8", "#818cf8"],
+          badge: { zh: "冬日限定 · 免费畅玩", en: "Winter Special · Free" },
+          title: { zh: "极光雪夜", en: "Aurora Snowfall" },
+          short: { zh: "极光雪夜", en: "Aurora Snow" },
+          desc: {
+            zh: "翡翠极光随旋律在夜幕缓缓流动，细雪与微光同步起舞，把房间变成静谧的北国冬夜。",
+            en: "Watch ribbons of emerald aurora drift to your music while softly glowing snow falls."
+          }
+        },
+        "pixelstarry": {
+          id: "pixelstarry",
+          mode: "swirl",
+          colors: ["#ffd166", "#38bdf8", "#6366f1"],
+          badge: { zh: "3D 像素场景 · 免费", en: "3D Pixel World · Free" },
+          title: { zh: "星夜原野", en: "Starry Night 3D" },
+          short: { zh: "星夜原野", en: "Starry Night" },
+          desc: {
+            zh: "走进漩涡油画星空、暖灯村落与紫色花田。像素质感与局部光影随音乐节拍起伏流转。",
+            en: "Step into a 3D painterly pixel starry sky with glowing village lights and fields pulsing to every beat."
+          }
+        },
+        "songformmarble": {
+          id: "songformmarble",
+          mode: "marbles",
+          colors: ["#ff9f43", "#ff4d8d", "#4cc9ff"],
+          badge: { zh: "互动音画 · 免费演示", en: "Interactive Visual · Free Demo" },
+          title: { zh: "音乐小球", en: "Musical Marbles" },
+          short: { zh: "音乐小球", en: "Marbles" },
+          desc: {
+            zh: "全新立体光影与 18 种乐器，看小球随旋律弹跳碰撞，还支持「听到什么砸什么」与猜歌玩法。",
+            en: "Watch luminous marbles bounce across 18 instruments in sync with every note—plus Strike & Guess modes."
+          }
+        },
+        "songformtrueform": {
+          id: "songformtrueform",
+          mode: "halo",
+          colors: ["#5effc8", "#c084fc", "#ff4d8d"],
+          badge: { zh: "2.8.8 重磅新作 · 免费演示", en: "New in 2.8.8 · Free Demo" },
+          title: { zh: "真身", en: "True Form" },
+          short: { zh: "真身", en: "True Form" },
+          desc: {
+            zh: "端侧 AI 解析整首歌的曲式、和弦与情绪，为每首歌长出独一无二的光影形态，按住任意乐段即可唱起。",
+            en: "On-device music intelligence grows a unique luminous sculpture for every song—touch any section to jump right in."
+          }
+        },
+        "songformstaff": {
+          id: "songformstaff",
+          mode: "marbles",
+          colors: ["#4cc9ff", "#a78bfa", "#5effc8"],
+          badge: { zh: "一曲一境 · 免费演示", en: "Songform · Free Demo" },
+          title: { zh: "流光乐谱", en: "Luminous Score" },
+          short: { zh: "流光乐谱", en: "3D Score" },
+          desc: {
+            zh: "让每一个音符在立体五线谱中化作流光绽放，听见旋律，也看见它的起伏走向。",
+            en: "See every note bloom along a luminous 3D musical staff as the melody unfolds."
+          }
+        },
+        "songformgarden": {
+          id: "songformgarden",
+          mode: "waves",
+          colors: ["#ff4d8d", "#ffd166", "#5effc8"],
+          badge: { zh: "一曲一境 · 免费演示", en: "Songform · Free Demo" },
+          title: { zh: "撞色花境", en: "Chroma Bloom" },
+          short: { zh: "撞色花境", en: "Chroma Bloom" },
+          desc: {
+            zh: "明艳撞色花潮随乐句层层盛放，用热烈色彩把整首歌的情绪铺满屏幕。",
+            en: "Vibrant contrasting blooms unfold phrase by phrase with the emotion of your track."
+          }
+        },
+        "koiduet": {
+          id: "koiduet",
+          mode: "waves",
+          colors: ["#ff6b4a", "#ffd166", "#38bdf8"],
+          badge: { zh: "精选 3D · 免费", en: "Featured 3D · Free" },
+          title: { zh: "双锦鲤", en: "Koi Duet" },
+          short: { zh: "双锦鲤", en: "Koi Duet" },
+          desc: {
+            zh: "朱红与琉璃光尾在深池中随乐声游弋回旋，水波与光晕响应每一段旋律起伏。",
+            en: "Twin luminous koi glide through responsive ripples and glowing reflections driven by your audio."
+          }
+        },
+        "ferrofluid": {
+          id: "ferrofluid",
+          mode: "halo",
+          colors: ["#38bdf8", "#a855f7", "#e2e8f0"],
+          badge: { zh: "精选 3D · 免费", en: "Featured 3D · Free" },
+          title: { zh: "磁流体棱镜", en: "Ferrofluid Prism" },
+          short: { zh: "磁流体", en: "Ferrofluid" },
+          desc: {
+            zh: "液态金属尖刺与棱镜折射随低频瞬间沸腾，双指缩放旋转，近距离欣赏声波张力。",
+            en: "Liquid-metal spikes and prismatic reflections surge with every bass hit in interactive 3D."
+          }
+        },
+        "sonictopo": {
+          id: "sonictopo",
+          mode: "waves",
+          colors: ["#5effc8", "#00d4ff", "#7c3aed"],
+          badge: { zh: "精选 3D · 免费", en: "Featured 3D · Free" },
+          title: { zh: "音浪地貌", en: "Sonic Topography" },
+          short: { zh: "音浪地貌", en: "Sonic Topo" },
+          desc: {
+            zh: "频谱化作连绵起伏的发光山峦与大气星幕，横屏铺展整片声音地形。",
+            en: "Audio frequencies rise into glowing mountain ridges beneath a shimmering starlit sky."
+          }
+        },
+        "pixelrain": {
+          id: "pixelrain",
+          mode: "rain",
+          colors: ["#38bdf8", "#ff4d8d", "#5effc8"],
+          badge: { zh: "3D 像素场景 · 免费", en: "3D Pixel World · Free" },
+          title: { zh: "雨夜街角", en: "Rainy Street Pixel" },
+          short: { zh: "雨夜街角", en: "Rainy Street" },
+          desc: {
+            zh: "霓虹招牌倒映在雨夜像素街头，细雨与街灯光晕伴随节奏轻轻闪烁。",
+            en: "Cozy neon pixel storefronts glowing in the rain, pulsing softly to every rhythm."
+          }
+        },
+        "pcoverart": {
+          id: "pcoverart",
+          mode: "swirl",
+          colors: ["#ff7eb6", "#4cc9ff", "#ffd166"],
+          badge: { zh: "粒子特效 · 免费", en: "GPU Particles · Free" },
+          title: { zh: "专辑封面粒子", en: "Album Cover Particles" },
+          short: { zh: "封面粒子", en: "Cover Particles" },
+          desc: {
+            zh: "把正在播放的专辑封面拆解成万千星尘粒子，随节拍聚散流动、重塑光影画作。",
+            en: "Dissolve your song's album art into thousands of flowing particles that breathe with the beat."
+          }
+        },
+        "blackhole": {
+          id: "blackhole",
+          mode: "halo",
+          colors: ["#ffb347", "#ff4d4d", "#7c3aed"],
+          badge: { zh: "3D 宇宙 · Pro 支持试看", en: "3D Cosmos · Free Preview" },
+          title: { zh: "引力黑洞", en: "Gravity Black Hole" },
+          short: { zh: "引力黑洞", en: "Black Hole" },
+          desc: {
+            zh: "炽烈吸积盘与引力透镜扭曲星海，高潮来临瞬间引爆深空能量漩涡。",
+            en: "A blazing accretion disk and gravitational lens bending starlight to every musical climax."
+          }
+        },
+        "orrery": {
+          id: "orrery",
+          mode: "halo",
+          colors: ["#ffd166", "#38bdf8", "#c084fc"],
+          badge: { zh: "3D 宇宙 · Pro 支持试看", en: "3D Cosmos · Free Preview" },
+          title: { zh: "天穹星仪", en: "Celestial Orrery" },
+          short: { zh: "天穹星仪", en: "Orrery" },
+          desc: {
+            zh: "精密金色天体仪与星轨环带随和声运转，兼具机械美感与宇宙诗意。",
+            en: "Golden orbital rings and celestial spheres revolving in harmony with your soundtrack."
+          }
+        },
+        "pixelblossom": {
+          id: "pixelblossom",
+          mode: "swirl",
+          colors: ["#ff85b3", "#ffd6e7", "#7dd3fc"],
+          badge: { zh: "3D 像素场景 · Pro 支持试看", en: "3D Pixel World · Free Preview" },
+          title: { zh: "樱影阳台", en: "Blossom Terrace" },
+          short: { zh: "樱影阳台", en: "Blossom" },
+          desc: {
+            zh: "落樱缤纷拂过像素阳台与微光晚风，每一段温柔旋律都飘着春夜气息。",
+            en: "Drifting pixel cherry blossoms glowing over a quiet evening balcony."
+          }
+        },
+        "pixelaquarium": {
+          id: "pixelaquarium",
+          mode: "rain",
+          colors: ["#38bdf8", "#5effc8", "#6366f1"],
+          badge: { zh: "3D 像素场景 · Pro 支持试看", en: "3D Pixel World · Free Preview" },
+          title: { zh: "水族夜铺", en: "Night Aquarium" },
+          short: { zh: "水族夜铺", en: "Aquarium" },
+          desc: {
+            zh: "幽蓝水波与珊瑚微光在像素橱窗里摇曳，沉浸感拉满的桌面听歌角落。",
+            en: "An illuminated midnight pixel aquarium shimmering with aquatic light and rhythm."
+          }
+        },
+        "pixelgrotto": {
+          id: "pixelgrotto",
+          mode: "swirl",
+          colors: ["#5effc8", "#a855f7", "#38bdf8"],
+          badge: { zh: "3D 像素场景 · 免费", en: "3D Pixel World · Free" },
+          title: { zh: "萤菇幽潭", en: "Glowing Grotto" },
+          short: { zh: "萤菇幽潭", en: "Grotto" },
+          desc: {
+            zh: "幽潭荧光菌群与水面微光随音符呼吸明灭，宛如闯入奇幻秘境。",
+            en: "Bioluminescent mushrooms and misty waters breathing gently to your music."
+          }
+        },
+        "christmasglow": {
+          id: "christmasglow",
+          mode: "fireworks",
+          colors: ["#ff4d6d", "#ffd166", "#5effc8"],
+          badge: { zh: "节日限定 · 免费", en: "Holiday Special · Free" },
+          title: { zh: "圣诞光影", en: "Christmas Glow" },
+          short: { zh: "圣诞光影", en: "Holiday Glow" },
+          desc: {
+            zh: "暖金彩灯与节庆微光随旋律跳跃，点亮冬日听歌氛围。",
+            en: "Warm festive lights and holiday sparkle dancing in sync with every song."
+          }
+        },
+        "voxelface": {
+          id: "voxelface",
+          mode: "halo",
+          colors: ["#5effc8", "#ff3e8a", "#4cc9ff"],
+          badge: { zh: "相机互动 · 免费", en: "Camera Reactive · Free" },
+          title: { zh: "像素面具", en: "Voxel Face" },
+          short: { zh: "像素面具", en: "Voxel Face" },
+          desc: {
+            zh: "端侧实时捕捉面部立体像素轮廓，让表情与音乐律动合二为一。",
+            en: "On-device 3D voxel face capture reacting live to both your expressions and the beat."
+          }
+        },
+        "vinyl": {
+          id: "vinyl",
+          mode: "halo",
+          colors: ["#ffd166", "#ff6b4a", "#94a3b8"],
+          badge: { zh: "拟物听歌体验", en: "Tactile Player" },
+          title: { zh: "黑胶唱盘", en: "Vinyl Turntable" },
+          short: { zh: "黑胶唱盘", en: "Vinyl" },
+          desc: {
+            zh: "拟真唱盘与唱臂配立体动态歌词、内置均衡器，让每次听歌都充满仪式感。",
+            en: "A tactile turntable with moving tonearm, 3D lyrics and built-in EQ for immersive listening."
+          }
+        },
+        "default": {
+          id: "",
+          mode: "waves",
+          colors: ["#5effc8", "#4cc9ff", "#ff3e8a"],
+          badge: { zh: "音之画 · 音乐可视化与 MV 创作", en: "Audio Visualize · Music Video" },
+          title: { zh: "把音乐变成会呼吸的光影", en: "Turn Music into Living Light" },
+          short: { zh: "全部光影", en: "All Visuals" },
+          desc: {
+            zh: "集 3D 与像素光影、音乐小球、真身、黑胶歌词、均衡器、智能灯光同步与高清视频导出于一体。",
+            en: "3D & pixel-art scenes, Musical Marbles, True Form, vinyl lyrics, EQ, smart light sync and HD video export."
+          }
+        }
+      };
+
+      var ALIASES = {
+        "starry": "pixelstarry",
+        "starry-night": "pixelstarry",
+        "starrynight": "pixelstarry",
+        "starry-marbles": "pixelstarry",
+        "starrymarbles": "pixelstarry",
+        "2.8.8": "pixelstarry",
+        "v2.8.8": "pixelstarry",
+        "marble": "songformmarble",
+        "marbles": "songformmarble",
+        "musical-marbles": "songformmarble",
+        "musicalmarbles": "songformmarble",
+        "true-form": "songformtrueform",
+        "trueform": "songformtrueform",
+        "staff": "songformstaff",
+        "luminous-score": "songformstaff",
+        "garden": "songformgarden",
+        "chroma-bloom": "songformgarden",
+        "fireworks": "newyearfireworks",
+        "new-year": "newyearfireworks",
+        "aurora": "aurorasnow",
+        "koi": "koiduet",
+        "black-hole": "blackhole",
+        "cover": "pcoverart",
+        "rain": "pixelrain",
+        "blossom": "pixelblossom",
+        "aquarium": "pixelaquarium",
+        "grotto": "pixelgrotto",
+        "turntable": "vinyl",
+        "vinyl-player": "vinyl"
+      };
+
+      var FEATURED_KEYS = [
+        "newyearfireworks",
+        "pixelstarry",
+        "songformmarble",
+        "songformtrueform",
+        "koiduet",
+        "ferrofluid",
+        "blackhole",
+        "aurorasnow",
+        "pixelrain",
+        "pcoverart"
+      ];
+
       var params = new URLSearchParams(window.location.search);
       var langParam = (params.get("lang") || "").toLowerCase();
       var navLang = (navigator.language || "en").toLowerCase();
@@ -135,52 +800,371 @@
       var categorySlug = (params.get("category") || "").trim();
       var trackSlug = (params.get("track") || "").trim();
 
-      var labels = {
-        "pixelstarry": { zh: "星夜原野 · 3D 像素场景", en: "Starry Night · 3D Pixel Scene" },
-        "starry-night": { zh: "星夜原野 · 3D 像素场景", en: "Starry Night · 3D Pixel Scene" },
-        "songformmarble": { zh: "音乐小球 · 律动互动场景", en: "Musical Marbles" },
-        "marbles": { zh: "音乐小球 · 律动互动场景", en: "Musical Marbles" },
-        "songformtrueform": { zh: "真身 · 专属音乐光影形态", en: "True Form" },
-        "true-form": { zh: "真身 · 专属音乐光影形态", en: "True Form" },
-        "songformstaff": { zh: "流光乐谱", en: "Luminous Score" },
-        "songformgarden": { zh: "撞色花境", en: "Chroma Bloom" },
-        "starry-marbles": { zh: "星夜原野与音乐小球", en: "Starry Night & Musical Marbles" }
-      };
-
-      var key = (effectSlug || eventSlug).toLowerCase();
-      var featured = labels[key];
-
-      if (isZh) {
-        document.documentElement.lang = "zh-Hans";
-        document.title = "音之画 · Audio Visualize";
-        document.getElementById("badge").textContent = "音之画 · Audio Visualize";
-        document.getElementById("title").textContent = featured ? featured.zh : "把音乐变成会呼吸的光影";
-        document.getElementById("desc").textContent = "在 iPhone 与 iPad 上打开音之画，体验 3D 与像素光影场景、音乐小球、真身、黑胶唱盘与高清视频导出。";
-        document.getElementById("store-btn").textContent = "前往 App Store 获取音之画";
-        document.getElementById("open-btn").textContent = "已安装？直接打开音之画";
-        document.getElementById("support-link").textContent = "使用指南与支持";
-        document.getElementById("support-link").href = "/support-audio-visualize.html?lang=zh";
-        document.getElementById("privacy-link").textContent = "隐私政策";
-      } else {
-        document.getElementById("title").textContent = featured ? featured.en : "Audio Visualize";
-        document.getElementById("desc").textContent = "Open Audio Visualize on iPhone and iPad to experience 3D & pixel scenes, Musical Marbles, True Form, vinyl lyrics and HD export.";
+      function resolveSceneKey(raw) {
+        var k = (raw || "").trim().toLowerCase();
+        if (!k) return "default";
+        if (SCENES[k]) return k;
+        if (ALIASES[k]) return ALIASES[k];
+        var compact = k.replace(/[^a-z0-9]/g, "");
+        if (SCENES[compact]) return compact;
+        if (ALIASES[compact]) return ALIASES[compact];
+        return "default";
       }
 
-      var schemeUrl = "audiovisualize://";
-      if (effectSlug) {
-        schemeUrl += "effect/" + encodeURIComponent(effectSlug);
-      } else if (eventSlug) {
-        schemeUrl += "event/" + encodeURIComponent(eventSlug);
-      } else if (categorySlug) {
-        schemeUrl += "library/" + encodeURIComponent(categorySlug);
-      } else {
-        schemeUrl += "open";
+      var activeKey = resolveSceneKey(effectSlug || eventSlug);
+      var customUnknownSlug = (effectSlug && activeKey === "default") ? effectSlug : "";
+      var activeScene = SCENES[activeKey] || SCENES["default"];
+      var pulseEnergy = 0.35;
+
+      function applyTheme(scene) {
+        var root = document.documentElement.style;
+        root.setProperty("--c1", scene.colors[0]);
+        root.setProperty("--c2", scene.colors[1]);
+        root.setProperty("--c3", scene.colors[2]);
       }
-      var query = [];
-      if (effectSlug && eventSlug) query.push("event=" + encodeURIComponent(eventSlug));
-      if (trackSlug) query.push("track=" + encodeURIComponent(trackSlug));
-      if (query.length) schemeUrl += "?" + query.join("&");
-      document.getElementById("open-btn").href = schemeUrl;
+
+      function buildSchemeUrl(sceneKey) {
+        var targetEffect = customUnknownSlug || (sceneKey !== "default" ? sceneKey : "");
+        var url = "audiovisualize://";
+        if (targetEffect === "vinyl") {
+          url += "vinyl";
+        } else if (targetEffect) {
+          url += "effect/" + encodeURIComponent(targetEffect);
+        } else if (eventSlug) {
+          url += "event/" + encodeURIComponent(eventSlug);
+        } else if (categorySlug) {
+          url += "library/" + encodeURIComponent(categorySlug);
+        } else {
+          url += "open";
+        }
+        var q = [];
+        if (trackSlug) q.push("track=" + encodeURIComponent(trackSlug));
+        if (q.length) url += "?" + q.join("&");
+        return url;
+      }
+
+      function renderUI() {
+        var lang = isZh ? "zh" : "en";
+        activeScene = SCENES[activeKey] || SCENES["default"];
+        applyTheme(activeScene);
+
+        document.documentElement.lang = isZh ? "zh-Hans" : "en";
+        document.title = isZh
+          ? (activeKey !== "default" ? activeScene.title.zh + " · 音之画" : "音之画 · Audio Visualize")
+          : (activeKey !== "default" ? activeScene.title.en + " · Audio Visualize" : "Audio Visualize");
+
+        document.getElementById("brand-title").textContent = isZh ? "音之画 · Audio Visualize" : "Audio Visualize";
+        document.getElementById("brand-sub").textContent = isZh ? "iPhone · iPad · iPhone Duo 原生" : "Native on iPhone · iPad · Duo";
+        document.getElementById("lang-btn").textContent = isZh ? "EN" : "中文";
+        document.getElementById("badge-text").textContent = activeScene.badge[lang];
+        document.getElementById("title").textContent = activeScene.title[lang];
+        document.getElementById("desc").textContent = activeScene.desc[lang];
+
+        document.getElementById("store-label").textContent = isZh ? "前往 App Store 获取音之画" : "Get on the App Store";
+        document.getElementById("open-label").textContent = isZh
+          ? (activeKey !== "default" ? "已安装？直达「" + activeScene.short.zh + "」" : "已安装？直接打开音之画")
+          : (activeKey !== "default" ? "Installed? Open " + activeScene.short.en : "Already installed? Open App");
+        document.getElementById("open-btn").href = buildSchemeUrl(activeKey);
+
+        document.getElementById("showcase-title").textContent = isZh ? "切换招牌特效氛围" : "Signature Visuals";
+        document.getElementById("showcase-hint").textContent = isZh ? "轻点切换声光主题" : "Tap to preview mood";
+
+        document.getElementById("hi1-t").textContent = isZh ? "100+ 实时光影" : "100+ Visuals";
+        document.getElementById("hi1-s").textContent = isZh ? "3D · 像素 · 粒子" : "3D · Pixel · Particles";
+        document.getElementById("hi2-t").textContent = isZh ? "高清视频导出" : "HD Video Export";
+        document.getElementById("hi2-s").textContent = isZh ? "横屏 MV · 竖屏短片" : "Landscape & Vertical";
+        document.getElementById("hi3-t").textContent = isZh ? "智能灯光 & EQ" : "Smart Light & EQ";
+        document.getElementById("hi3-s").textContent = "Hue · LIFX · Nanoleaf";
+
+        var sup = document.getElementById("support-link");
+        sup.textContent = isZh ? "使用指南与技术支持" : "Support & Guide";
+        sup.href = isZh ? "/support-audio-visualize.html?lang=zh" : "/support-audio-visualize.html";
+        document.getElementById("privacy-link").textContent = isZh ? "隐私政策" : "Privacy Policy";
+
+        var chipsEl = document.getElementById("chips");
+        chipsEl.textContent = "";
+        FEATURED_KEYS.forEach(function (k) {
+          var item = SCENES[k];
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "chip" + (k === activeKey ? " active" : "");
+          var dot = document.createElement("span");
+          dot.className = "chip-dot";
+          dot.style.background = item.colors[0];
+          btn.appendChild(dot);
+          btn.appendChild(document.createTextNode(item.short[lang]));
+          btn.addEventListener("click", function () {
+            activeKey = k;
+            customUnknownSlug = "";
+            trackSlug = (k === "songformmarble" && !trackSlug) ? "jingle-bells" : "";
+            pulseEnergy = 1.0;
+            spawnBurst(window.innerWidth * 0.5, window.innerHeight * 0.42, 26);
+            try {
+              var nextUrl = new URL(window.location.href);
+              nextUrl.searchParams.set("effect", k);
+              nextUrl.searchParams.delete("event");
+              if (trackSlug) nextUrl.searchParams.set("track", trackSlug);
+              else nextUrl.searchParams.delete("track");
+              window.history.replaceState(null, "", nextUrl.pathname + nextUrl.search);
+            } catch (e) {}
+            renderUI();
+          });
+          chipsEl.appendChild(btn);
+        });
+      }
+
+      document.getElementById("lang-btn").addEventListener("click", function () {
+        isZh = !isZh;
+        renderUI();
+      });
+
+      // Build EQ bars
+      var eqWrap = document.getElementById("eq-bars");
+      var BAR_COUNT = 32;
+      var bars = [];
+      for (var i = 0; i < BAR_COUNT; i++) {
+        var b = document.createElement("div");
+        b.className = "eq-bar";
+        eqWrap.appendChild(b);
+        bars.push(b);
+      }
+      document.getElementById("eq-wrap").addEventListener("click", function (ev) {
+        pulseEnergy = 1.0;
+        spawnBurst(ev.clientX, ev.clientY, 22);
+      });
+
+      // Interactive Canvas Visualizer Engine
+      var canvas = document.getElementById("stage");
+      var ctx = canvas.getContext("2d");
+      var reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var width = 0, height = 0, dpr = 1;
+      var particles = [];
+      var ripples = [];
+      var pointer = { x: 0.5, y: 0.45, active: false };
+
+      function resize() {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      window.addEventListener("resize", resize);
+      resize();
+
+      function rand(a, b) { return a + Math.random() * (b - a); }
+
+      function initParticles() {
+        particles = [];
+        var count = Math.min(110, Math.max(58, Math.floor((width * height) / 14000)));
+        for (var i = 0; i < count; i++) {
+          particles.push({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            vx: rand(-0.4, 0.4),
+            vy: rand(-0.4, 0.4),
+            angle: rand(0, Math.PI * 2),
+            radius: rand(60, Math.min(width, height) * 0.48),
+            speed: rand(0.003, 0.012),
+            size: rand(1.4, 3.8),
+            ci: i % 3,
+            life: rand(0.3, 1.0),
+            burst: false
+          });
+        }
+      }
+      initParticles();
+
+      function spawnBurst(x, y, count) {
+        ripples.push({ x: x, y: y, r: 8, maxR: Math.min(width, height) * 0.42, alpha: 0.72 });
+        if (reducedMotion) return;
+        for (var i = 0; i < count; i++) {
+          var ang = (Math.PI * 2 * i) / count + rand(-0.18, 0.18);
+          var spd = rand(1.6, 5.4);
+          particles.push({
+            x: x,
+            y: y,
+            vx: Math.cos(ang) * spd,
+            vy: Math.sin(ang) * spd,
+            angle: ang,
+            radius: 0,
+            speed: 0,
+            size: rand(1.8, 4.2),
+            ci: i % 3,
+            life: 1.0,
+            burst: true
+          });
+        }
+        if (particles.length > 260) particles.splice(90, particles.length - 260);
+      }
+
+      window.addEventListener("pointermove", function (e) {
+        pointer.x = e.clientX / Math.max(1, width);
+        pointer.y = e.clientY / Math.max(1, height);
+        pointer.active = true;
+      }, { passive: true });
+
+      window.addEventListener("pointerdown", function (e) {
+        if (e.target.closest("a, button")) return;
+        pulseEnergy = 0.95;
+        spawnBurst(e.clientX, e.clientY, 18);
+      }, { passive: true });
+
+      var t = 0;
+      var lastFirework = 0;
+
+      function frame(now) {
+        t += 0.016;
+        pulseEnergy = Math.max(0.18, pulseEnergy * 0.955);
+        var beat = 0.5 + 0.5 * Math.sin(t * 3.1) * Math.sin(t * 1.55);
+        var energy = Math.min(1, beat * 0.45 + pulseEnergy * 0.7);
+        var cols = activeScene.colors;
+        var mode = activeScene.mode;
+
+        // Animate EQ bars
+        for (var i = 0; i < BAR_COUNT; i++) {
+          var norm = (i / (BAR_COUNT - 1)) * 2 - 1;
+          var env = Math.exp(-norm * norm * 2.2);
+          var wave = 0.5 + 0.5 * Math.sin(t * 4.4 + i * 0.46) * Math.cos(t * 2.1 - i * 0.23);
+          var h = reducedMotion ? (0.22 + 0.42 * env) : Math.max(0.14, Math.min(1, (0.16 + wave * 0.72 * (0.65 + energy * 0.55)) * (0.45 + 0.65 * env)));
+          bars[i].style.transform = "scaleY(" + h.toFixed(3) + ")";
+        }
+
+        // Fade trail
+        ctx.fillStyle = mode === "fireworks" ? "rgba(5, 7, 14, 0.22)" : "rgba(5, 7, 14, 0.18)";
+        ctx.fillRect(0, 0, width, height);
+
+        var cx = width * (0.5 + (pointer.active ? (pointer.x - 0.5) * 0.08 : 0));
+        var cy = height * (0.46 + (pointer.active ? (pointer.y - 0.5) * 0.08 : 0));
+
+        // Ambient mode visuals
+        if (mode === "waves") {
+          for (var w = 0; w < 3; w++) {
+            ctx.beginPath();
+            ctx.strokeStyle = cols[w];
+            ctx.globalAlpha = 0.24 + w * 0.06;
+            ctx.lineWidth = 2 + w * 0.8;
+            var baseY = height * (0.28 + w * 0.22);
+            for (var x = 0; x <= width; x += 24) {
+              var y = baseY + Math.sin(x * 0.0065 + t * (1.2 + w * 0.35) + w * 1.4) * (28 + energy * 34)
+                + Math.cos(x * 0.013 - t * 0.9) * 14;
+              if (x === 0) ctx.moveTo(x, y);
+              else ctx.lineTo(x, y);
+            }
+            ctx.stroke();
+          }
+          ctx.globalAlpha = 1;
+        } else if (mode === "halo") {
+          for (var ring = 0; ring < 3; ring++) {
+            var rBase = Math.min(width, height) * (0.2 + ring * 0.085) + energy * 18;
+            ctx.beginPath();
+            ctx.strokeStyle = cols[ring];
+            ctx.globalAlpha = 0.22 + (2 - ring) * 0.08;
+            ctx.lineWidth = 2.2;
+            for (var a = 0; a <= 64; a++) {
+              var ang = (a / 64) * Math.PI * 2;
+              var deform = Math.sin(ang * (4 + ring * 2) + t * (2.2 - ring * 0.4)) * (8 + energy * 16);
+              var px = cx + Math.cos(ang) * (rBase + deform);
+              var py = cy + Math.sin(ang) * (rBase + deform);
+              if (a === 0) ctx.moveTo(px, py);
+              else ctx.lineTo(px, py);
+            }
+            ctx.closePath();
+            ctx.stroke();
+          }
+          ctx.globalAlpha = 1;
+        } else if (mode === "fireworks" && !reducedMotion && now - lastFirework > 1350) {
+          lastFirework = now;
+          spawnBurst(rand(width * 0.16, width * 0.84), rand(height * 0.14, height * 0.56), 22);
+        }
+
+        // Draw ripples
+        for (var ri = ripples.length - 1; ri >= 0; ri--) {
+          var rp = ripples[ri];
+          rp.r += 4.2;
+          rp.alpha *= 0.945;
+          if (rp.alpha < 0.02 || rp.r > rp.maxR) {
+            ripples.splice(ri, 1);
+            continue;
+          }
+          ctx.beginPath();
+          ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
+          ctx.strokeStyle = cols[ri % 3];
+          ctx.globalAlpha = rp.alpha;
+          ctx.lineWidth = 1.6;
+          ctx.stroke();
+          ctx.globalAlpha = 1;
+        }
+
+        // Update & draw particles
+        for (var pi = particles.length - 1; pi >= 0; pi--) {
+          var p = particles[pi];
+          if (p.burst) {
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vx *= 0.97;
+            p.vy = p.vy * 0.97 + 0.035;
+            p.life -= 0.018;
+            if (p.life <= 0) {
+              particles.splice(pi, 1);
+              continue;
+            }
+          } else if (!reducedMotion) {
+            if (mode === "swirl" || mode === "halo") {
+              p.angle += p.speed * (1 + energy * 1.1);
+              var rr = p.radius * (0.94 + 0.08 * Math.sin(t * 1.4 + p.ci));
+              p.x = cx + Math.cos(p.angle) * rr;
+              p.y = cy + Math.sin(p.angle) * rr * (mode === "swirl" ? 0.76 : 0.96);
+            } else if (mode === "rain") {
+              p.y += 2.6 + p.size * 0.9;
+              p.x -= 0.45;
+              if (p.y > height + 20) { p.y = -15; p.x = Math.random() * width; }
+              if (p.x < -20) p.x = width + 10;
+            } else if (mode === "marbles") {
+              p.x += p.vx * 2.2;
+              p.vy += 0.075;
+              p.y += p.vy;
+              if (p.y > height - 24) {
+                p.y = height - 24;
+                p.vy = -rand(3.8, 7.2);
+                if (Math.random() < 0.08) {
+                  ripples.push({ x: p.x, y: p.y, r: 4, maxR: 70, alpha: 0.45 });
+                }
+              }
+              if (p.x < 0 || p.x > width) p.vx *= -1;
+            } else {
+              p.x += p.vx * (1 + energy);
+              p.y += p.vy * (1 + energy) - 0.18;
+              if (p.x < -10) p.x = width + 10;
+              if (p.x > width + 10) p.x = -10;
+              if (p.y < -10) p.y = height + 10;
+              if (p.y > height + 10) p.y = -10;
+            }
+          }
+
+          ctx.fillStyle = cols[p.ci];
+          ctx.globalAlpha = p.burst ? Math.max(0, p.life) : (0.38 + 0.42 * energy);
+          if (mode === "rain" && !p.burst) {
+            ctx.fillRect(p.x, p.y, 1.5, 10 + p.size * 4);
+          } else if (activeKey.indexOf("pixel") === 0 && !p.burst) {
+            var sq = p.size * 1.45;
+            ctx.fillRect(p.x - sq * 0.5, p.y - sq * 0.5, sq, sq);
+          } else {
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.size * (p.burst ? p.life : 1), 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.globalAlpha = 1;
+        }
+
+        if (!reducedMotion) {
+          requestAnimationFrame(frame);
+        }
+      }
+
+      renderUI();
+      requestAnimationFrame(frame);
     })();
   </script>
 </body>
