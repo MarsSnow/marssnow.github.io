@@ -1,4 +1,4 @@
-> **Audio Visualize (音之画) Users:** Please see the dedicated Privacy Policy at [https://marssnow.github.io/privacy-audio-visualize.html](https://marssnow.github.io/privacy-audio-visualize.html).
+> **Visona (音之画) Users:** Please see the dedicated Privacy Policy at [https://marssnow.github.io/privacy-audio-visualize.html](https://marssnow.github.io/privacy-audio-visualize.html).
 
 ---
 
