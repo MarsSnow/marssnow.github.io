@@ -1,0 +1,22 @@
+{
+  "applinks": {
+    "apps": [],
+    "details": [
+      {
+        "appIDs": [
+          "S53Q53F387.com.peter.home.audio.visualize"
+        ],
+        "components": [
+          {
+            "/": "/audio-visualize",
+            "comment": "Audio Visualize universal link root"
+          },
+          {
+            "/": "/audio-visualize/*",
+            "comment": "Audio Visualize universal links for events, effects, and library"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="apple-itunes-app" content="app-id=1665811859">
+  <title>Audio Visualize (音之画)</title>
+  <meta name="description" content="Open Audio Visualize (音之画) on iPhone and iPad — 3D &amp; pixel music visualizers, Musical Marbles, vinyl turntable, lyrics, and HD music video export.">
+  <style>
+    :root {
+      --bg: #070a12;
+      --card: rgba(255, 255, 255, 0.06);
+      --border: rgba(255, 255, 255, 0.14);
+      --text: #f3f6fc;
+      --muted: #9ba6ba;
+      --mint: #5effc8;
+      --cyan: #4cc9ff;
+      --pink: #ff3e8a;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Hiragino Sans GB", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(900px 500px at 15% -5%, rgba(255, 62, 138, 0.18), transparent 60%),
+        radial-gradient(850px 520px at 88% 5%, rgba(76, 201, 255, 0.18), transparent 60%),
+        radial-gradient(700px 500px at 50% 100%, rgba(94, 255, 200, 0.10), transparent 65%),
+        var(--bg);
+    }
+    main {
+      width: 100%;
+      max-width: 460px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 32px 26px 26px;
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--mint);
+      background: rgba(94, 255, 200, 0.12);
+      border: 1px solid rgba(94, 255, 200, 0.28);
+      border-radius: 999px;
+      padding: 5px 12px;
+      margin-bottom: 16px;
+    }
+    h1 {
+      margin: 0 0 10px;
+      font-size: 26px;
+      line-height: 1.25;
+      font-weight: 700;
+    }
+    p {
+      margin: 0 0 24px;
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--muted);
+    }
+    .actions {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 16px;
+      text-decoration: none;
+      font-size: 16px;
+      font-weight: 600;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      color: #061018;
+      background: linear-gradient(135deg, var(--mint), var(--cyan));
+    }
+    .btn-secondary {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border);
+    }
+    footer {
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      justify-content: center;
+      gap: 18px;
+      font-size: 13px;
+    }
+    footer a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+    footer a:hover { color: var(--text); }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="badge" id="badge">Audio Visualize</div>
+    <h1 id="title">Audio Visualize</h1>
+    <p id="desc">Turn music into living 3D &amp; pixel-art light on iPhone and iPad.</p>
+    <div class="actions">
+      <a class="btn btn-primary" id="store-btn" href="https://apps.apple.com/app/id1665811859">Get on the App Store</a>
+      <a class="btn btn-secondary" id="open-btn" href="audiovisualize://open">Already installed? Open App</a>
+    </div>
+    <footer>
+      <a id="support-link" href="/support-audio-visualize.html">Support &amp; Guide</a>
+      <a id="privacy-link" href="/privacy-audio-visualize.html">Privacy Policy</a>
+    </footer>
+  </main>
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var langParam = (params.get("lang") || "").toLowerCase();
+      var navLang = (navigator.language || "en").toLowerCase();
+      var isZh = langParam ? langParam.indexOf("zh") === 0 : navLang.indexOf("zh") === 0;
+      var eventSlug = (params.get("event") || "").trim();
+      var effectSlug = (params.get("effect") || "").trim();
+      var categorySlug = (params.get("category") || "").trim();
+      var trackSlug = (params.get("track") || "").trim();
+
+      var labels = {
+        "pixelstarry": { zh: "星夜原野 · 3D 像素场景", en: "Starry Night · 3D Pixel Scene" },
+        "starry-night": { zh: "星夜原野 · 3D 像素场景", en: "Starry Night · 3D Pixel Scene" },
+        "songformmarble": { zh: "音乐小球 · 律动互动场景", en: "Musical Marbles" },
+        "marbles": { zh: "音乐小球 · 律动互动场景", en: "Musical Marbles" },
+        "songformtrueform": { zh: "真身 · 专属音乐光影形态", en: "True Form" },
+        "true-form": { zh: "真身 · 专属音乐光影形态", en: "True Form" },
+        "songformstaff": { zh: "流光乐谱", en: "Luminous Score" },
+        "songformgarden": { zh: "撞色花境", en: "Chroma Bloom" },
+        "starry-marbles": { zh: "星夜原野与音乐小球", en: "Starry Night & Musical Marbles" }
+      };
+
+      var key = (effectSlug || eventSlug).toLowerCase();
+      var featured = labels[key];
+
+      if (isZh) {
+        document.documentElement.lang = "zh-Hans";
+        document.title = "音之画 · Audio Visualize";
+        document.getElementById("badge").textContent = "音之画 · Audio Visualize";
+        document.getElementById("title").textContent = featured ? featured.zh : "把音乐变成会呼吸的光影";
+        document.getElementById("desc").textContent = "在 iPhone 与 iPad 上打开音之画，体验 3D 与像素光影场景、音乐小球、真身、黑胶唱盘与高清视频导出。";
+        document.getElementById("store-btn").textContent = "前往 App Store 获取音之画";
+        document.getElementById("open-btn").textContent = "已安装？直接打开音之画";
+        document.getElementById("support-link").textContent = "使用指南与支持";
+        document.getElementById("support-link").href = "/support-audio-visualize.html?lang=zh";
+        document.getElementById("privacy-link").textContent = "隐私政策";
+      } else {
+        document.getElementById("title").textContent = featured ? featured.en : "Audio Visualize";
+        document.getElementById("desc").textContent = "Open Audio Visualize on iPhone and iPad to experience 3D & pixel scenes, Musical Marbles, True Form, vinyl lyrics and HD export.";
+      }
+
+      var schemeUrl = "audiovisualize://";
+      if (effectSlug) {
+        schemeUrl += "effect/" + encodeURIComponent(effectSlug);
+      } else if (eventSlug) {
+        schemeUrl += "event/" + encodeURIComponent(eventSlug);
+      } else if (categorySlug) {
+        schemeUrl += "library/" + encodeURIComponent(categorySlug);
+      } else {
+        schemeUrl += "open";
+      }
+      var query = [];
+      if (effectSlug && eventSlug) query.push("event=" + encodeURIComponent(eventSlug));
+      if (trackSlug) query.push("track=" + encodeURIComponent(trackSlug));
+      if (query.length) schemeUrl += "?" + query.join("&");
+      document.getElementById("open-btn").href = schemeUrl;
+    })();
+  </script>
+</body>
+</html>
