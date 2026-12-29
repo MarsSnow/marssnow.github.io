@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Feel the Music — Visona for iPhone and iPad</title>
+  <meta name="description" content="Watch Visona’s 25-second film, then try Musical Marbles and Starry Night. Feel each note land on a supported iPhone and tilt your device to explore a painted landscape.">
+  <meta name="theme-color" content="#070e1c">
+  <link rel="canonical" href="https://marssnow.github.io/feel-the-music/">
+  <meta property="og:title" content="Feel the Music — Visona">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://marssnow.github.io/feel-the-music/">
+  <meta property="og:description" content="A 25-second film about two ways to experience music on iPhone and iPad.">
+  <meta property="og:image" content="https://marssnow.github.io/feel-the-music/preview.jpg">
+  <meta property="og:image:alt" content="A traveler in an amber cloak looks out over a village beneath a swirling night sky.">
+  <link rel="icon" type="image/png" href="/audio-visualize/media/favicon-32.png?v=62fc11b9">
+  <link rel="apple-touch-icon" href="/audio-visualize/media/app-icon.png?v=47a43096">
+  <link rel="stylesheet" href="film.css">
+  <script src="film.js" defer></script>
+</head>
+<body>
+  <picture class="landscape">
+    <source media="(max-aspect-ratio: 4/5), (max-width: 690px) and (orientation: portrait)" srcset="irises.webp">
+    <img src="starry-night.webp" alt="" fetchpriority="high">
+  </picture>
+  <header>
+    <a class="brand" href="/audio-visualize/" aria-label="Visona home">
+      <img src="/audio-visualize/media/app-icon.png?v=47a43096" width="44" height="44" alt="">Visona
+    </a>
+    <a class="store" href="https://apps.apple.com/app/id1665811859">
+      View on App Store
+      <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M4 16 16 4M5 4h11v11"/></svg>
+    </a>
+  </header>
+  <main>
+    <section aria-labelledby="title" class="intro">
+      <h1 id="title">Feel the <em>Music</em></h1>
+      <p>A marble strikes a piano key. You feel the note in your palm. Tilt your device and the night sky shifts.</p>
+      <a class="watch" href="feel-the-music.mp4" aria-label="Watch the film with sound, 25 seconds">
+        <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M4 3.2Q4 .8 6.3 2.1L17.4 8.7Q19.5 10 17.4 11.3L6.3 17.9Q4 19.2 4 16.8Z"/></svg>
+        Watch film <span>0:25</span>
+      </a>
+    </section>
+    <nav aria-labelledby="try">
+      <h2 id="try">Try in Visona</h2>
+      <div class="scenes">
+        <a href="/audio-visualize/?effect=songformmarble&amp;track=twinkle">
+          <img src="marble.jpg" alt="" width="50" height="50">
+          <span>Musical Marbles <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M4 16 16 4M5 4h11v11"/></svg>
+            <small>Haptics on supported iPhones</small>
+          </span>
+        </a>
+        <a href="/audio-visualize/?effect=pixelstarry">
+          <img src="village.jpg" alt="" width="50" height="50">
+          <span>Starry Night <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M4 16 16 4M5 4h11v11"/></svg>
+            <small>Tilt on iPhone and iPad</small>
+          </span>
+        </a>
+      </div>
+    </nav>
+  </main>
+  <dialog aria-label="Feel the Music, a short film by Visona">
+    <button type="button" class="close" aria-label="Close film" autofocus>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5 19 19M5 19 19 5"/></svg>
+    </button>
+    <video aria-label="Feel the Music" width="810" height="1440" controls playsinline preload="none" poster="first-note.jpg">
+      <track src="sound.vtt" kind="captions" srclang="en" label="English">
+    </video>
+    <p class="error" role="status" hidden>Having trouble playing the film? <a href="feel-the-music.mp4">Open the video directly</a></p>
+  </dialog>
+</body>
+</html>
